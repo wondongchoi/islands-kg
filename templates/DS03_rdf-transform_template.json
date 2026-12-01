@@ -1,0 +1,264 @@
+{
+  "extension": "RDFTransform",
+  "version": "2.3.7",
+  "baseIRI": "https://wondongchoi.github.io/islands-kg/kotr/id/",
+  "namespaces": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "schema": "http://schema.org/",
+    "koad": "http://vocab.datahub.kr/def/administrative-division/",
+    "kotr": "https://wondongchoi.github.io/islands-kg/kotr/def/",
+    "kotrid": "https://wondongchoi.github.io/islands-kg/kotr/id/"
+  },
+  "subjectMappings": [
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "stop_id"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"stop/\" + value"
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "identifier"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "literal"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "stop_id"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "stop_name"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "latitude"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "datatype_literal",
+                "datatype": {
+                  "prefix": "xsd",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "decimal"
+                  }
+                }
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "latitude"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "longitude"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "datatype_literal",
+                "datatype": {
+                  "prefix": "xsd",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "decimal"
+                  }
+                }
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "longitude"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "municipalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "city_name"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "with(with(value.split(\" \")[1], n, filter(split(\"전주시=52110|군산시=52130|익산시=52140|정읍시=52180|남원시=52190|김제시=52210|완주군=52710|진안군=52720|무주군=52730|장수군=52740|임실군=52750|순창군=52770|고창군=52790|부안군=52800\", \"|\"), p, p.split(\"=\")[0]==n)), m, if(length(m)>0, \"division/\" + m[0].split(\"=\")[1] + \"00000\", null))"
+              }
+            }
+          ]
+        }
+      ],
+      "typeMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "BusStop"
+          }
+        }
+      ]
+    },
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "stop_id"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"dataset/DS03\""
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "constant",
+                "constant": "전국 버스정류장 위치정보 (DS03)"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "dateCreated"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "datatype_literal",
+                "datatype": {
+                  "prefix": "xsd",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "date"
+                  }
+                }
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "collected_date"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "publisher"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "stop_id"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"org/molit\""
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "Organization"
+                  }
+                }
+              ],
+              "propertyMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "name"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "constant",
+                        "constant": "국토교통부"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "typeMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "Dataset"
+          }
+        }
+      ]
+    }
+  ]
+}

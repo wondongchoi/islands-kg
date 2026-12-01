@@ -1,0 +1,540 @@
+{
+  "extension": "RDFTransform",
+  "version": "2.3.7",
+  "baseIRI": "https://wondongchoi.github.io/islands-kg/kotr/id/",
+  "namespaces": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "schema": "http://schema.org/",
+    "koad": "http://vocab.datahub.kr/def/administrative-division/",
+    "kotr": "https://wondongchoi.github.io/islands-kg/kotr/def/",
+    "kotrid": "https://wondongchoi.github.io/islands-kg/kotr/id/"
+  },
+  "subjectMappings": [
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "base_spot_id"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"link/\" + value + \"_\" + cells[\"related_spot_id\"].value + \"_\" + cells[\"base_ym\"].value"
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "position"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "datatype_literal",
+                "datatype": {
+                  "prefix": "xsd",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "integer"
+                  }
+                }
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "rank"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "kotr",
+          "valueSource": {
+            "source": "constant",
+            "constant": "sourceSpot"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_spot_id"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"spot/\" + value"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "item"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "related_spot_id"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"spot/\" + value"
+              }
+            }
+          ]
+        }
+      ],
+      "typeMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "ListItem"
+          }
+        }
+      ]
+    },
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "base_spot_id"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"spot/\" + value"
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "identifier"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "literal"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_spot_id"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_spot_name"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "regionalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_region_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"division/\" + value + \"00000000\""
+              },
+              "propertyMappings": [
+                {
+                  "prefix": "rdfs",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "label"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "base_region_name"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "municipalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_district_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"division/\" + value + \"00000\""
+              },
+              "propertyMappings": [
+                {
+                  "prefix": "rdfs",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "label"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "base_district_name"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prefix": "kotr",
+          "valueSource": {
+            "source": "constant",
+            "constant": "relatedSpot"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "related_spot_id"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"spot/\" + value"
+              }
+            }
+          ]
+        }
+      ],
+      "typeMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "TouristAttraction"
+          }
+        }
+      ]
+    },
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "related_spot_id"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"spot/\" + value"
+      },
+      "propertyMappings": [
+        {
+          "prefix": "rdf",
+          "valueSource": {
+            "source": "constant",
+            "constant": "type"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "category_large"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(value==\"관광지\",\"http://schema.org/TouristAttraction\",if(value==\"음식\",\"http://schema.org/FoodEstablishment\",if(value==\"숙박\",\"http://schema.org/LodgingBusiness\",\"http://schema.org/Place\")))"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "identifier"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "literal"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "related_spot_id"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "related_spot_name"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "regionalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "related_region_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"division/\" + value + \"00000000\""
+              },
+              "propertyMappings": [
+                {
+                  "prefix": "rdfs",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "label"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "related_region_name"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "municipalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "related_district_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"division/\" + value + \"00000\""
+              },
+              "propertyMappings": [
+                {
+                  "prefix": "rdfs",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "label"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "related_district_name"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "base_ym"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"dataset/DS01\""
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "constant",
+                "constant": "관광지별 연관 관광지 정보 (DS01)"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "temporalCoverage"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "literal"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_ym"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "publisher"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "base_ym"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"org/kto\""
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "Organization"
+                  }
+                }
+              ],
+              "propertyMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "name"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "constant",
+                        "constant": "한국관광공사"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "typeMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "Dataset"
+          }
+        }
+      ]
+    }
+  ]
+}

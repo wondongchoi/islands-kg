@@ -1,0 +1,497 @@
+{
+  "extension": "RDFTransform",
+  "version": "2.3.7",
+  "baseIRI": "https://wondongchoi.github.io/islands-kg/kotr/id/",
+  "namespaces": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "schema": "http://schema.org/",
+    "koad": "http://vocab.datahub.kr/def/administrative-division/",
+    "kotr": "https://wondongchoi.github.io/islands-kg/kotr/def/",
+    "kotrid": "https://wondongchoi.github.io/islands-kg/kotr/id/"
+  },
+  "subjectMappings": [
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "contentid"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"tour/\" + value"
+      },
+      "propertyMappings": [
+        {
+          "prefix": "rdf",
+          "valueSource": {
+            "source": "constant",
+            "constant": "type"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "content_type_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(value==\"12\",\"http://schema.org/TouristAttraction\",if(value==\"14\",\"http://schema.org/CivicStructure\",if(value==\"15\",\"http://schema.org/Event\",if(value==\"28\",\"http://schema.org/SportsActivityLocation\",if(value==\"32\",\"http://schema.org/LodgingBusiness\",if(value==\"38\",\"http://schema.org/Store\",if(value==\"39\",\"http://schema.org/FoodEstablishment\",\"http://schema.org/Place\")))))))"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "identifier"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "literal"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "contentid"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "place_name"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "additionalType"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "category_large_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"category/\" + value"
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "DefinedTerm"
+                  }
+                }
+              ],
+              "propertyMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "termCode"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "literal"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "category_large_code"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "category_middle_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"category/\" + value"
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "DefinedTerm"
+                  }
+                }
+              ],
+              "propertyMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "termCode"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "literal"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "category_middle_code"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "category_small_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"category/\" + value"
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "DefinedTerm"
+                  }
+                }
+              ],
+              "propertyMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "termCode"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "literal"
+                      },
+                      "valueSource": {
+                        "source": "column",
+                        "columnName": "category_small_code"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "image"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "image_url"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "location"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "content_type_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(value==\"15\", \"tour/\" + cells[\"contentid\"].value + \"/place\", null)"
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "Place"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "regionalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "region_code"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(value.length()>2, \"division/\" + value + \"00000\", \"division/\" + value + \"00000000\")"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "koad",
+          "valueSource": {
+            "source": "constant",
+            "constant": "municipalUnit"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "district_code_part"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(cells[\"region_code\"].value.length()>2, null, \"division/\" + cells[\"region_code\"].value + value + \"00000\")"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "contentid"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"tour/\" + value + if(cells[\"content_type_code\"].value==\"15\",\"/place\",\"\")"
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "address"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "address"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "latitude"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "datatype_literal",
+                "datatype": {
+                  "prefix": "xsd",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "decimal"
+                  }
+                }
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "latitude"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(and(isNonBlank(cells[\"latitude\"].value), isNonBlank(cells[\"longitude\"].value), toNumber(cells[\"latitude\"].value)>=35.2, toNumber(cells[\"latitude\"].value)<=36.3, toNumber(cells[\"longitude\"].value)>=125.8, toNumber(cells[\"longitude\"].value)<=128.0), value, null)"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "longitude"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "datatype_literal",
+                "datatype": {
+                  "prefix": "xsd",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "decimal"
+                  }
+                }
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "longitude"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "if(and(isNonBlank(cells[\"latitude\"].value), isNonBlank(cells[\"longitude\"].value), toNumber(cells[\"latitude\"].value)>=35.2, toNumber(cells[\"latitude\"].value)<=36.3, toNumber(cells[\"longitude\"].value)>=125.8, toNumber(cells[\"longitude\"].value)<=128.0), value, null)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "valueSource": {
+        "source": "column",
+        "columnName": "contentid"
+      },
+      "expression": {
+        "language": "grel",
+        "code": "\"dataset/DS02\""
+      },
+      "propertyMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "name"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "language_literal",
+                "language": "ko"
+              },
+              "valueSource": {
+                "source": "constant",
+                "constant": "국문 관광정보서비스_GW (DS02)"
+              }
+            }
+          ]
+        },
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "publisher"
+          },
+          "objectMappings": [
+            {
+              "valueType": {
+                "type": "iri"
+              },
+              "valueSource": {
+                "source": "column",
+                "columnName": "contentid"
+              },
+              "expression": {
+                "language": "grel",
+                "code": "\"org/kto\""
+              },
+              "typeMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "Organization"
+                  }
+                }
+              ],
+              "propertyMappings": [
+                {
+                  "prefix": "schema",
+                  "valueSource": {
+                    "source": "constant",
+                    "constant": "name"
+                  },
+                  "objectMappings": [
+                    {
+                      "valueType": {
+                        "type": "language_literal",
+                        "language": "ko"
+                      },
+                      "valueSource": {
+                        "source": "constant",
+                        "constant": "한국관광공사"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "typeMappings": [
+        {
+          "prefix": "schema",
+          "valueSource": {
+            "source": "constant",
+            "constant": "Dataset"
+          }
+        }
+      ]
+    }
+  ]
+}

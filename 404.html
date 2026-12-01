@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>열네 개의 섬 · 노드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 데이터 사전 한 장처럼 조용하고 정확하게
+   IDEA: 지식그래프 노드 한 개의 신분증 — 주소, 종류, 붙은 값, 이어진 노드
+   PICTURE: 큰 이름 + 종류 배지, 아래로 속성 표 (이어진 노드는 눌러서 건너감)
+   COLOUR and TYPE: 팀 블루 #3F5FA3 한 색 + 회색 / Noto Sans KR, 주소는 JetBrains Mono
+   LAYOUT: 주소 줄 → 이름·배지 → 속성 표 → 들어오는 연결 → 처음으로 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#191919,#efefef);--sub:light-dark(#5f6670,#9ca3ad);--line:light-dark(#e3e6ea,#2b2f35);--soft:light-dark(#f4f6fa,#1b1e23);--a:light-dark(#3F5FA3,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:40px max(5vw,16px) 60px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--sub)}.top a{color:var(--a)}
+.iri{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--sub);overflow-wrap:anywhere;margin:18px 0 6px}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.12;margin:0 0 10px;text-wrap:balance}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px}.badges a{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--a);color:var(--a);text-decoration:none}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--sub);font-weight:500;width:34%}
+th a{color:var(--a);text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:13.5px}td a{color:var(--a)}
+.lit small{color:var(--sub);margin-left:6px;font-size:12px}.mono{font-family:"JetBrains Mono",monospace;font-size:13px;overflow-wrap:anywhere}
+h2{font-size:18px;margin:30px 0 8px}.muted{color:var(--sub);font-size:14px}.card{background:var(--soft);border-radius:12px;padding:18px 20px}
+@media(max-width:600px){th{width:auto;display:block;border:0;padding-bottom:0}td{display:block;padding-top:2px}tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}}
+</style></head><body><main>
+<div class="top"><a href="/islands-kg/">열네 개의 섬 · 지식그래프</a><a href="/islands-kg/kotr/def/">kotr 어휘 명세</a></div>
+<div id="out"><p class="muted">불러오는 중…</p></div>
+</main>
+<script>
+{
+const ROOT='/islands-kg/',ID='https://wondongchoi.github.io/islands-kg/kotr/id/',out=document.getElementById('out');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DOC={'schema:':'https://schema.org/','koad:':'http://vocab.datahub.kr/def/administrative-division/','kotr:':'/islands-kg/kotr/def/#','rdf:':'https://www.w3.org/TR/rdf11-schema/#ch_','rdfs:':'https://www.w3.org/TR/rdf11-schema/#ch_','xsd:':'https://www.w3.org/TR/xmlschema11-2/#'};
+const doc=c=>{for(const k in DOC)if(c.startsWith(k))return DOC[k]+(k==='rdf:'||k==='rdfs:'?c.slice(k.length).toLowerCase():c.slice(k.length));return null};
+const KO={'rdf:type':'종류','schema:name':'이름','schema:identifier':'식별자','schema:position':'연관 순위','schema:item':'연관 관광지','kotr:sourceSpot':'기준 관광지','kotr:relatedSpot':'연관 관광지 (직접 연결)','koad:regionalUnit':'시도','koad:municipalUnit':'시군구','rdfs:label':'이름','schema:address':'주소','schema:latitude':'위도','schema:longitude':'경도','schema:additionalType':'세부 분류','schema:termCode':'분류 코드','schema:image':'대표 이미지','schema:location':'행사 장소','schema:publisher':'제공 기관','schema:temporalCoverage':'기준 기간','schema:dateCreated':'수집일'};
+const SH={link:'연관 관계 (DS01)',spot:'관광지 (DS01)',tour:'관광 콘텐츠 (DS02)',category:'분류 (DS02)',stop:'버스정류장 (DS03)',division:'행정구역 (koad)',dataset:'데이터셋',org:'제공 기관'};
+const cache={};const load=sh=>cache[sh]||(cache[sh]=fetch(ROOT+'data/id/'+sh+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})));
+const path=decodeURIComponent(location.pathname),pre=ROOT+'kotr/id/';
+if(!path.startsWith(pre)){out.innerHTML='<p class="iri">'+esc(location.href)+'</p><h1>페이지를 찾을 수 없어요</h1><p class="muted">주소를 확인하거나 <a href="'+ROOT+'">처음 화면</a>으로 가 주세요.</p>'}
+else (async()=>{
+ const loc=path.slice(pre.length).replace(/\/$/,''),sh=loc.split('/')[0],data=await load(sh),rows=data[loc];
+ document.title=loc+' · 열네 개의 섬';
+ if(!rows){out.innerHTML='<p class="iri">'+esc(ID+loc)+'</p><h1>이 노드는 데이터에 없어요</h1><p class="muted">'+(SH[sh]?SH[sh]+' 종류의 주소지만, 공개한 전북 데이터에서 찾지 못했습니다.':'kotrid 주소 규칙(tour/ · spot/ · link/ · stop/ · division/ · category/ · dataset/ · org/)에 맞지 않습니다.')+' <a href="'+ROOT+'kotr/def/#instances">인스턴스 주소 규칙</a></p>';return}
+ const refs=new Set();rows.forEach(r=>{if(r[2]==='I'){const s=r[1].split('/')[0];if(s!=='stop'||sh==='stop')refs.add(s)}});
+ await Promise.all([...refs].map(load));
+ const label=l=>{const s=l.split('/')[0],n=(cache[s]&&cache[s].then?null:null);return null};
+ const nameOf=async l=>{const d=await load(l.split('/')[0]);const r=(d[l]||[]).find(x=>x[0]==='schema:name'||x[0]==='rdfs:label');return r?r[1]:null};
+ const nm=rows.find(r=>r[0]==='schema:name'||r[0]==='rdfs:label'),types=rows.filter(r=>r[0]==='rdf:type').map(r=>r[1]);
+ let title=nm?nm[1]:loc;
+ if(sh==='link'){const s=rows.find(r=>r[0]==='kotr:sourceSpot'),t=rows.find(r=>r[0]==='schema:item'),p=rows.find(r=>r[0]==='schema:position');title=((s&&await nameOf(s[1]))||'?')+' → '+((t&&await nameOf(t[1]))||'?')+(p?' · '+p[1]+'위':'')}
+ const val=async r=>{if(r[2]==='L')return '<span class="lit">'+esc(r[1])+(r[3]?'<small>'+(r[3].includes(':')?esc(r[3]):'@'+esc(r[3]))+'</small>':'')+'</span>';
+   if(r[2]==='I'){const n=await nameOf(r[1]);return '<a href="'+pre+esc(r[1])+'">'+esc(n||r[1])+'</a>'+(n?' <span class="mono muted">kotrid:'+esc(r[1])+'</span>':'')}
+   const u=r[1].startsWith('http')?r[1]:doc(r[1]);return u?'<a href="'+esc(u)+'">'+esc(r[1])+'</a>':esc(r[1])};
+ const body=rows.filter(r=>r[0]!=='rdf:type'&&r[0]!=='_in').sort((a,b)=>a[0].localeCompare(b[0]));
+ let h='<p class="iri">'+esc(ID+loc)+'</p><h1>'+esc(title)+'</h1><div class="badges">'+types.map(t=>'<a href="'+esc(doc(t)||'#')+'">'+esc(t)+'</a>').join('')+(SH[sh]?'<span class="muted" style="align-self:center">'+SH[sh]+'</span>':'')+'</div><table>';
+ for(const r of body){const d=doc(r[0]);h+='<tr><th>'+(KO[r[0]]?esc(KO[r[0]])+'<br>':'')+(d?'<a href="'+esc(d)+'">'+esc(r[0])+'</a>':esc(r[0]))+'</th><td>'+await val(r)+'</td></tr>'}
+ h+='</table>';
+ const inc=rows.find(r=>r[0]==='_in');if(inc){h+='<h2>이 노드를 가리키는 연결</h2><div class="card">'+Object.entries(inc[1]).map(([p,n])=>'<div><span class="mono">'+esc(p)+'</span> '+(KO[p]?'('+esc(KO[p])+')':'')+' — <b>'+n.toLocaleString('ko-KR')+'</b>개</div>').join('')+'</div>'}
+ h+='<p class="muted" style="margin-top:24px">이 페이지는 공개한 전북 인스턴스(DS01·DS02·DS03)에서 이 주소의 트리플을 찾아 보여 줍니다. <a href="'+ROOT+'">처음 화면</a></p>';
+ out.innerHTML=h})();
+}
+</script></body></html>
