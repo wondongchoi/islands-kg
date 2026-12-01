@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>열네 개의 섬 · 지식그래프</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#191919,#efefef);--sub:light-dark(#5f6670,#9ca3ad);--line:light-dark(#e3e6ea,#2b2f35);--a:light-dark(#3F5FA3,#8fb0ff)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:48px max(5vw,16px)}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 10px}p{color:var(--sub)}
+a.card{display:block;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;color:inherit;text-decoration:none}a.card:hover,a.card:focus-visible{border-color:var(--a)}a.card b{color:var(--a);font-size:18px}
+ul{padding-left:20px}code{font-size:14px}</style></head><body><main>
+<p>생성형AI와 데이터사이언스 · 팀 빈틈의 길 (이수인 · 최원동)</p>
+<h1>열네 개의 섬</h1>
+<p>차 없는 관광객에게 전북은 열네 개의 섬인가. 관광공사 연관 관광지·관광정보와 국토부 버스정류장을 지식그래프로 이어, 함께 방문되지만 대중교통으로 끊긴 관계를 찾습니다.</p>
+<a class="card" href="viz/link-map.html"><b>데이터 연결 지도</b><br>원천 자료 → 사용 컬럼 → 연계 키, 연관 관계를 정류장까지 따라가 보기</a>
+<a class="card" href="viz/explorer.html"><b>데이터셋별 탐색기</b><br>DS01·DS02·DS03 정제본, 어휘 매핑, 노드 클래스, JSON-LD</a>
+<a class="card" href="kotr/def/"><b>kotr 어휘 명세</b><br>표준(schema.org·koad)에 없는 관계 6개 정의 · <code>kotr.ttl</code></a>
+<h2>파일</h2><ul>
+<li><a href="kotr/def/kotr.ttl">kotr/def/kotr.ttl</a> — kotr 온톨로지</li>
+<li><a href="data/DS01_jb.jsonld">data/DS01_jb.jsonld</a> · <a href="data/DS02_jb.jsonld">DS02_jb.jsonld</a> · <a href="data/DS03_jb.jsonld">DS03_jb.jsonld</a> — 전북 인스턴스 (JSON-LD, 트리플 145,077개)</li>
+<li><a href="templates/">templates/</a> — OpenRefine Templating 내보내기 템플릿</li></ul>
+<p>이름공간: kotr = <code>https://wondongchoi.github.io/islands-kg/kotr/def/</code> · kotrid = <code>https://wondongchoi.github.io/islands-kg/kotr/id/</code></p>
+</main></body></html>
