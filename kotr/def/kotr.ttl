@@ -1,5 +1,6 @@
 @prefix kotr: <https://wondongchoi.github.io/islands-kg/kotr/def/> .
 @prefix schema: <http://schema.org/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -7,12 +8,17 @@
 
 <https://wondongchoi.github.io/islands-kg/kotr/def/> a owl:Ontology ;
     rdfs:label "관광·교통 연계 어휘 (kotr)"@ko ;
-    owl:versionInfo "0.2" .
+    owl:versionInfo "0.3" .
 
 kotr:NearbyStopLink a owl:Class ;
     rdfs:label "근거리 정류장 관계"@ko ;
     rdfs:subClassOf schema:Thing ;
     rdfs:comment "관광 콘텐츠와 근처 버스정류장 사이의 관계를 노드로 나타내어 직선거리(distanceMeters)를 담습니다. 정류장 탐색 반경을 정한 뒤 사용합니다."@ko .
+
+kotr:TransitAccessAssessment a owl:Class ;
+    rdfs:label "대중교통 접근성 평가"@ko ;
+    rdfs:subClassOf schema:Thing ;
+    rdfs:comment "연관 관광지 쌍 하나를 대중교통으로 오갈 때의 평가 결과를 담는 노드입니다. 자동차 시간, 대중교통 시간(대기·탑승·도보), GAP 지수, 분류와 주원인을 속성으로 가집니다. schema.org에 이동 접근성 평가를 나타내는 클래스가 없어 정의했습니다."@ko .
 
 kotr:relatedSpot a owl:ObjectProperty ;
     rdfs:label "직접 연관"@ko ;
@@ -38,8 +44,128 @@ kotr:nearbyBusStop a owl:ObjectProperty ;
     rdfs:range schema:BusStop ;
     rdfs:comment "관광 콘텐츠에서 좌표 직선거리로 찾은 근처 버스정류장 후보를 잇습니다. 같은 장소 관계도, 실제 이동 가능성도 아닙니다. schema.org에 해당 속성이 없어 정의했습니다."@ko .
 
+kotr:assessedRelation a owl:ObjectProperty ;
+    rdfs:label "평가한 연관 관계"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range schema:ListItem ;
+    rdfs:comment "접근성 평가 노드에서 평가 대상인 DS01 연관 관계 노드(schema:ListItem)를 가리킵니다. 관광지 쌍 631개는 모두 DS01 관계와 1:1로 대응합니다(연관순위 일치 확인)."@ko .
+
+kotr:accessCategory a owl:ObjectProperty ;
+    rdfs:label "접근성 분류"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range schema:DefinedTerm ;
+    rdfs:comment "GAP · 일반 · 운행 희박 · 도달 불가 · 정류장 없음 중 하나를 가리킵니다. 분류는 kotrid:access-category/{코드} 노드(schema:DefinedTerm)로 두어 같은 분류끼리 묶어 질의할 수 있게 했습니다."@ko .
+
+kotr:gapCause a owl:ObjectProperty ;
+    rdfs:label "GAP 주원인"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range schema:DefinedTerm ;
+    rdfs:comment "대기 · 탑승(우회·느린 노선) · 도보 중 같은 자동차 시간 구간보다 가장 많이 늘어난 항목을 가리킵니다."@ko .
+
+kotr:matchedStop a owl:ObjectProperty ;
+    rdfs:label "같은 정류장 대응"@ko ;
+    rdfs:domain gtfs:Stop ;
+    rdfs:range schema:Place ;
+    rdfs:comment "KTDB 시간표의 정류장과 DS03 버스정류장(DS03에 없으면 TAGO 정류장, 철도역은 열차역)이 같은 정류장으로 확정된 경우에만 잇습니다. 길 건너편의 같은 이름 정류장은 잇지 않습니다(규칙 D7). owl:sameAs는 두 노드를 합쳐 버려 matchedTourContent와 같은 이유로 정의했습니다."@ko .
+
+kotr:servesStop a owl:ObjectProperty ;
+    rdfs:label "노선이 서는 정류장"@ko ;
+    rdfs:domain gtfs:Route ;
+    rdfs:range gtfs:Stop ;
+    rdfs:comment "노선에서 그 노선 버스가 서는 정류장으로 잇습니다. GTFS 어휘에는 정차 기록(StopTime)을 거쳐야만 노선과 정류장이 이어져서, 탐색용 지름길로 정의했습니다. 노선-정류장 쌍이 156,064개라 관광지 근처 정류장만 쓸 때 사용합니다."@ko .
+
 kotr:distanceMeters a owl:DatatypeProperty ;
     rdfs:label "정류장까지 거리"@ko ;
     rdfs:domain kotr:NearbyStopLink ;
     rdfs:range xsd:decimal ;
     rdfs:comment "관광 콘텐츠와 버스정류장 사이의 직선거리(미터)입니다."@ko .
+
+kotr:carTravelMinutes a owl:DatatypeProperty ;
+    rdfs:label "자동차 시간(분)"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "OpenStreetMap 자동차 도로망에서 도로별 제한속도로 계산한 이동 시간입니다. 막힘은 반영하지 않습니다."@ko .
+
+kotr:transitTravelMinutes a owl:DatatypeProperty ;
+    rdfs:label "대중교통 시간(분)"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "KTDB 2025년 3월 평일 시간표로 09~17시 매시 출발(9회) 중 5시간 안에 도착한 출발의 평균 시간입니다. 대기 + 탑승 + 도보입니다."@ko .
+
+kotr:waitMinutes a owl:DatatypeProperty ;
+    rdfs:label "대기 시간(분)"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "출발 시각부터 첫 탑승까지, 환승 때 기다린 시간의 합입니다."@ko .
+
+kotr:rideMinutes a owl:DatatypeProperty ;
+    rdfs:label "탑승 시간(분)"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "버스·열차에 타고 있던 시간의 합입니다."@ko .
+
+kotr:walkMinutes a owl:DatatypeProperty ;
+    rdfs:label "도보 시간(분)"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "관광지↔정류장, 환승 정류장 사이를 걸은 시간의 합입니다 (OSM 보행 도로망, 시속 4.5km)."@ko .
+
+kotr:transitCarRatio a owl:DatatypeProperty ;
+    rdfs:label "대중교통÷자동차 배수"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "대중교통 시간을 자동차 시간으로 나눈 값입니다. 631쌍 중앙값은 4.67입니다."@ko .
+
+kotr:gapIndex a owl:DatatypeProperty ;
+    rdfs:label "GAP 지수"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "배수를 같은 자동차 시간 구간(30분 이하·30~45·45~60·60~90·90분 초과)의 중앙값 배수로 나눈 값입니다. 1.5 이상이면 GAP으로 분류합니다."@ko .
+
+kotr:reachableDepartures a owl:DatatypeProperty ;
+    rdfs:label "도착 가능 출발 횟수"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "09~17시 매시 출발 9회 중 5시간 안에 도착한 횟수입니다. 3회 이하면 운행 희박입니다."@ko .
+
+kotr:detourRatio a owl:DatatypeProperty ;
+    rdfs:label "전체 우회율"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "실제로 탄 거리를 두 관광지 직선거리로 나눈 값입니다. GAP 관계는 중앙값 5.5, 일반 관계는 1.8로, 바로 가는 노선이 없어 거점 도시를 거친다는 원인의 근거입니다."@ko .
+
+kotr:transferCount a owl:DatatypeProperty ;
+    rdfs:label "환승 횟수"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "도착한 출발의 평균 환승 횟수입니다."@ko .
+
+kotr:longLastMile a owl:DatatypeProperty ;
+    rdfs:label "마지막 구간 2km 초과"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "출발지나 도착지에서 가장 가까운 정류장까지 2km 넘게 걸어야 하는지입니다."@ko .
+
+kotr:mainTransitModes a owl:DatatypeProperty ;
+    rdfs:label "주로 탄 교통수단"@ko ;
+    rdfs:domain kotr:TransitAccessAssessment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "출발 9회 중 가장 많이 나온 교통수단 조합입니다 (예: 시내·농어촌버스+시외버스, 도보만)."@ko .
+
+kotr:curvatureIndex a owl:DatatypeProperty ;
+    rdfs:label "노선 굴곡도"@ko ;
+    rdfs:domain gtfs:Route ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "국토교통부가 제공하는 버스 노선 굴곡도입니다. KTDB 노선과 번호 체계가 달라 관광지 쌍 41개만 연결되어 분석 근거로는 쓰지 않았습니다."@ko .
+
+kotr:routeLengthMeters a owl:DatatypeProperty ;
+    rdfs:label "노선 거리(m)"@ko ;
+    rdfs:domain gtfs:Route ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "노선 전체 거리(미터)입니다. schema:distance는 정의역이 행동(TravelAction 등)이라 노선에 쓸 수 없어 정의했습니다."@ko .
+
+kotr:isCircularRoute a owl:DatatypeProperty ;
+    rdfs:label "순환노선 여부"@ko ;
+    rdfs:domain gtfs:Route ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "기점과 종점이 같은 순환노선인지입니다. 순환노선은 굴곡도가 크게 나와 해석할 때 필요합니다."@ko .

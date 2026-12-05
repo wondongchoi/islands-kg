@@ -41,20 +41,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--sub);fon
 <header><div class="wrap">
 <h1>관광·교통 연계 어휘 (kotr)</h1>
 <p>"열네 개의 섬" 프로젝트(팀 빈틈의 길)에서 정의한 어휘입니다. 한국관광공사 연관 관광지(DS01)·관광정보(DS02)와 국토교통부 버스정류장(DS03)을 잇는 데 필요한 개념 가운데, schema.org와 koad(주소지식모델 제4부: 행정구역 어휘)에 없는 것만 정의합니다.</p>
-<dl><dt>접두사</dt><dd>kotr</dd><dt>네임스페이스</dt><dd>https://wondongchoi.github.io/islands-kg/kotr/def/</dd><dt>인스턴스</dt><dd>kotrid: https://wondongchoi.github.io/islands-kg/kotr/id/</dd><dt>버전</dt><dd>0.2 · 2026-11-30 · schema.org 우선 재매핑 반영</dd></dl>
+<dl><dt>접두사</dt><dd>kotr</dd><dt>네임스페이스</dt><dd>https://wondongchoi.github.io/islands-kg/kotr/def/</dd><dt>인스턴스</dt><dd>kotrid: https://wondongchoi.github.io/islands-kg/kotr/id/</dd><dt>버전</dt><dd>0.3 · 2026-12-05 · 대중교통 시간표(GTFS)·접근성 평가 어휘 21개 추가 (0.2 · 2026-11-30 · schema.org 우선 재매핑)</dd></dl>
 </div></header>
 <nav class="toc" aria-label="목차"><div class="wrap scroll">
-<a href="#overview">개요</a><a href="#namespaces">네임스페이스</a><a href="#classes">클래스 1</a><a href="#object-properties">객체 속성 4</a><a href="#datatype-properties">데이터 속성 1</a><a href="#removed">정리한 용어</a><a href="#instances">인스턴스 URI</a><a href="#turtle">Turtle</a>
+<a href="#overview">개요</a><a href="#namespaces">네임스페이스</a><a href="#classes">클래스 2</a><a href="#object-properties">객체 속성 9</a><a href="#datatype-properties">데이터 속성 16</a><a href="#removed">정리한 용어</a><a href="#instances">인스턴스 URI</a><a href="#turtle">Turtle</a>
 </div></nav>
 <main class="wrap">
-<section id="overview"><h2>개요</h2><p>어휘는 schema.org, koad, kotr 세 가지만 씁니다. 컬럼마다 schema.org를 먼저 찾고(후보는 LOV 검색으로 확인), 행정구역은 koad를 씁니다. 그래도 표현할 수 없는 <b>관계</b>만 kotr로 정의했습니다. 아래 그림에서 상자는 모두 schema.org 클래스이고, 파란 화살표가 kotr 속성입니다.</p>
+<section id="overview"><h2>개요</h2><p>어휘는 schema.org, koad, kotr을 기본으로 쓰고, v0.3부터 대중교통 시간표에는 LOV에 등재된 GTFS 어휘(gtfs:)를 함께 씁니다. 컬럼마다 schema.org를 먼저 찾고(후보는 LOV 검색으로 확인), 행정구역은 koad를 씁니다. 그래도 표현할 수 없는 <b>관계</b>만 kotr로 정의했습니다. 아래 그림에서 상자는 모두 schema.org 클래스이고, 파란 화살표가 kotr 속성입니다.</p>
 <div class="fig" id="fig" role="img" aria-label="kotr 클래스와 속성 관계도"><svg id="figsvg"></svg></div>
 <p class="note">회색 점선(schema:item)은 표준 속성입니다. 관계 노드 하나가 DS01 한 행이며, 순위는 schema:position으로 관계 노드에 붙습니다.</p></section>
 <section id="namespaces"><h2>네임스페이스</h2><p>kotr 정의에서 함께 쓰는 어휘입니다.</p>
 <table class="ns"><thead><tr><th>접두사</th><th>URI</th><th>쓰임</th></tr></thead><tbody id="nsrows"></tbody></table></section>
-<section id="classes"><h2>클래스</h2><p>1개 · 보류</p><div id="cls"></div></section>
-<section id="object-properties"><h2>객체 속성</h2><p>4개 · 노드와 노드를 잇는 속성</p><div id="obj"></div></section>
-<section id="datatype-properties"><h2>데이터 속성</h2><p>1개 · 보류</p><div id="dt"></div></section>
+<section id="classes"><h2>클래스</h2><p>2개 (1개 보류)</p><div id="cls"></div></section>
+<section id="object-properties"><h2>객체 속성</h2><p>9개 (1개 보류) · 노드와 노드를 잇는 속성</p><div id="obj"></div></section>
+<section id="datatype-properties"><h2>데이터 속성</h2><p>16개 (7개 보류) · 노드에 값을 붙이는 속성</p><div id="dt"></div></section>
 <section id="removed"><h2>v0.1에서 정리한 용어</h2><p>schema.org 표준 어휘로 바꿔 kotr에서 뺀 13개입니다.</p>
 <table class="ns"><thead><tr><th>이전 kotr</th><th>바뀐 표준 어휘</th></tr></thead><tbody>
 <tr><td><code>kotr:RelatedSpot</code></td><td>대분류에 따라 <code>schema:TouristAttraction</code> · <code>FoodEstablishment</code> · <code>LodgingBusiness</code> (기준 관광지는 모두 <code>schema:TouristAttraction</code>)</td></tr>
@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--sub);fon
 <tr><td>버스정류장 (DS03)</td><td><code>kotrid:stop/{정류장번호}</code></td><td><code>kotrid:stop/GUB2603970</code></td></tr>
 <tr><td>행정구역 (koad 클래스)</td><td><code>kotrid:division/{10자리 코드}</code></td><td><code>kotrid:division/5211100000</code></td></tr>
 <tr><td>제공기관</td><td><code>kotrid:org/{기관}</code></td><td><code>kotrid:org/kto</code> (schema:Organization)</td></tr>
-<tr><td>데이터셋</td><td><code>kotrid:dataset/{DS번호}</code></td><td><code>kotrid:dataset/DS03</code></td></tr>
+<tr><td>데이터셋</td><td><code>kotrid:dataset/{DS번호}</code></td><td><code>kotrid:dataset/DS03</code></td></tr><tr><td>접근성 평가 (분석 결과)</td><td><code>kotrid:assessment/{pair_id}</code></td><td><code>kotrid:assessment/P0099</code></td></tr><tr><td>접근성 분류 · GAP 주원인</td><td><code>kotrid:access-category/{코드} · kotrid:gap-cause/{코드}</code></td><td><code>kotrid:access-category/gap (schema:DefinedTerm)</code></td></tr><tr><td>KTDB 정류장 (DS05)</td><td><code>kotrid:ktdb-stop/{stop_id}</code></td><td><code>kotrid:ktdb-stop/BS_TAGO_JJB… (schema:BusStop + gtfs:Stop)</code></td></tr><tr><td>노선 (DS05)</td><td><code>kotrid:route/{route_id}</code></td><td><code>kotrid:route/BR_TAGO_KJB77 (gtfs:Route)</code></td></tr><tr><td>운행 (DS05, 보류)</td><td><code>kotrid:trip/{trip_id}</code></td><td><code>schema:BusTrip + gtfs:Trip</code></td></tr><tr><td>기차역 (DS05-2)</td><td><code>kotrid:station/{station_id}</code></td><td><code>kotrid:station/NAT030718 (schema:TrainStation)</code></td></tr><tr><td>교통수단 구분</td><td><code>kotrid:mode/{route_type}</code></td><td><code>kotrid:mode/3 = 시외버스 (schema:DefinedTerm)</code></td></tr>
 </tbody></table></section>
 <section id="turtle"><h2>Turtle 정의</h2><p>이 페이지의 정의를 그대로 옮긴 온톨로지 파일 내용입니다. 복사해 <code>kotr.ttl</code>로 저장하면 됩니다.</p>
 <div class="bar"><span class="note" id="tcount"></span><button id="copy" type="button">Turtle 복사</button></div><pre id="ttl"></pre></section>
@@ -83,18 +83,39 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--sub);fon
 <footer><div class="wrap">팀 빈틈의 길 (이수인 · 최원동) · 생성형AI와 데이터사이언스 · 형식은 <a href="https://vocab.datahub.kr/spec/koad/">koad 명세</a>를 따랐습니다.</div></footer>
 <script>
 {
-const NS=[["kotr","https://wondongchoi.github.io/islands-kg/kotr/def/","이 페이지의 어휘"],["kotrid","https://wondongchoi.github.io/islands-kg/kotr/id/","인스턴스 URI"],["schema","http://schema.org/","정의역·공역 (Place, ListItem, Thing, BusStop)"],["koad","http://vocab.datahub.kr/def/administrative-division/","행정구역 연결 (kotr과 함께 쓰는 어휘)"],["rdf","http://www.w3.org/1999/02/22-rdf-syntax-ns#","rdf:langString"],["rdfs","http://www.w3.org/2000/01/rdf-schema#","subClassOf, domain, range, label, comment"],["owl","http://www.w3.org/2002/07/owl#","Class, ObjectProperty, DatatypeProperty"],["xsd","http://www.w3.org/2001/XMLSchema#","string, decimal"]];
-const LINK={"schema:Thing":"https://schema.org/Thing","schema:Place":"https://schema.org/Place","schema:TouristAttraction":"https://schema.org/TouristAttraction","schema:ListItem":"https://schema.org/ListItem","schema:BusStop":"https://schema.org/BusStop","schema:item":"https://schema.org/item","rdf:langString":"https://www.w3.org/TR/rdf11-concepts/#dfn-language-tagged-string","xsd:string":"https://www.w3.org/TR/xmlschema11-2/#string","xsd:decimal":"https://www.w3.org/TR/xmlschema11-2/#decimal"};
+const NS=[["gtfs","http://vocab.gtfs.org/terms#","대중교통 시간표 (Stop, Route) — LOV 등재. kotr 정의역으로만 씀"],["kotr","https://wondongchoi.github.io/islands-kg/kotr/def/","이 페이지의 어휘"],["kotrid","https://wondongchoi.github.io/islands-kg/kotr/id/","인스턴스 URI"],["schema","http://schema.org/","정의역·공역 (Place, ListItem, Thing, BusStop)"],["koad","http://vocab.datahub.kr/def/administrative-division/","행정구역 연결 (kotr과 함께 쓰는 어휘)"],["rdf","http://www.w3.org/1999/02/22-rdf-syntax-ns#","rdf:langString"],["rdfs","http://www.w3.org/2000/01/rdf-schema#","subClassOf, domain, range, label, comment"],["owl","http://www.w3.org/2002/07/owl#","Class, ObjectProperty, DatatypeProperty"],["xsd","http://www.w3.org/2001/XMLSchema#","string, decimal"]];
+const LINK={"schema:Thing": "https://schema.org/Thing", "schema:Place": "https://schema.org/Place", "schema:TouristAttraction": "https://schema.org/TouristAttraction", "schema:ListItem": "https://schema.org/ListItem", "schema:BusStop": "https://schema.org/BusStop", "schema:item": "https://schema.org/item", "rdf:langString": "https://www.w3.org/TR/rdf11-concepts/#dfn-language-tagged-string", "xsd:string": "https://www.w3.org/TR/xmlschema11-2/#string", "xsd:decimal": "https://www.w3.org/TR/xmlschema11-2/#decimal", "schema:DefinedTerm": "https://schema.org/DefinedTerm", "gtfs:Stop": "https://lov.linkeddata.es/dataset/lov/vocabs/gtfs", "gtfs:Route": "https://lov.linkeddata.es/dataset/lov/vocabs/gtfs", "xsd:integer": "https://www.w3.org/TR/xmlschema11-2/#integer", "xsd:boolean": "https://www.w3.org/TR/xmlschema11-2/#boolean"};
 // [이름, 한글명, 상위/정의역, 공역, 설명, 사용 데이터, 보류]
 const CLS=[
-["NearbyStopLink","근거리 정류장 관계","schema:Thing","","관광 콘텐츠와 근처 버스정류장 사이의 관계를 노드로 나타내어 직선거리(distanceMeters)를 담습니다. 정류장 탐색 반경을 정한 뒤 사용합니다.","DS02 ↔ DS03 연결",1]];
+["NearbyStopLink","근거리 정류장 관계","schema:Thing","","관광 콘텐츠와 근처 버스정류장 사이의 관계를 노드로 나타내어 직선거리(distanceMeters)를 담습니다. 정류장 탐색 반경을 정한 뒤 사용합니다.","DS02 ↔ DS03 연결",1],
+["TransitAccessAssessment", "대중교통 접근성 평가", "schema:Thing", "", "연관 관광지 쌍 하나를 대중교통으로 오갈 때의 평가 결과를 담는 노드입니다. 자동차 시간, 대중교통 시간(대기·탑승·도보), GAP 지수, 분류와 주원인을 속성으로 가집니다. schema.org에 이동 접근성 평가를 나타내는 클래스가 없어 정의했습니다.", "분석 결과 gap_table.csv (631쌍)", 0]];
 const OBJ=[
 ["relatedSpot","직접 연관","schema:TouristAttraction","schema:Place","기준 관광지에서 연관 관광지로 바로 잇습니다. 순위 없이 연결만 필요한 탐색과 그래프 시각화에 씁니다. schema.org의 isRelatedTo는 정의역이 Product·Service라 장소에 쓸 수 없어 정의했습니다.","DS01 (행 하나 = 엣지 하나)",0],
 ["sourceSpot","관계의 기준 관광지","schema:ListItem","schema:TouristAttraction","연관 관계 노드(schema:ListItem)에서 기준 관광지를 가리킵니다. 연관 관광지 쪽은 표준 속성 schema:item을 씁니다. ListItem에는 '누구의 목록인지'를 가리키는 표준 속성이 없고, schema:about은 ItemList에 쓸 수 없어 정의했습니다.","DS01 tAtsCd",0],
 ["matchedTourContent","같은 장소 대응","schema:Place","schema:Thing","DS01 관광지와 DS02 관광 콘텐츠가 같은 장소로 확인된 경우에만 잇습니다. 이름만 같은 후보는 잇지 않습니다. owl:sameAs는 두 노드를 하나로 합쳐 버리고, schema:sameAs는 참고 웹페이지 URL을 적는 속성이라 정의했습니다.","DS01 ↔ DS02 대응표 (확정만)",0],
-["nearbyBusStop","근거리 정류장","schema:Thing","schema:BusStop","관광 콘텐츠에서 좌표 직선거리로 찾은 근처 버스정류장 후보를 잇습니다. 같은 장소 관계도, 실제 이동 가능성도 아닙니다. schema.org에 해당 속성이 없어 정의했습니다.","DS02 → DS03",0]];
+["nearbyBusStop","근거리 정류장","schema:Thing","schema:BusStop","관광 콘텐츠에서 좌표 직선거리로 찾은 근처 버스정류장 후보를 잇습니다. 같은 장소 관계도, 실제 이동 가능성도 아닙니다. schema.org에 해당 속성이 없어 정의했습니다.","DS02 → DS03",0],
+["assessedRelation", "평가한 연관 관계", "kotr:TransitAccessAssessment", "schema:ListItem", "접근성 평가 노드에서 평가 대상인 DS01 연관 관계 노드(schema:ListItem)를 가리킵니다. 관광지 쌍 631개는 모두 DS01 관계와 1:1로 대응합니다(연관순위 일치 확인).", "평가 → DS01 관계 노드", 0],
+["accessCategory", "접근성 분류", "kotr:TransitAccessAssessment", "schema:DefinedTerm", "GAP · 일반 · 운행 희박 · 도달 불가 · 정류장 없음 중 하나를 가리킵니다. 분류는 kotrid:access-category/{코드} 노드(schema:DefinedTerm)로 두어 같은 분류끼리 묶어 질의할 수 있게 했습니다.", "gap_group", 0],
+["gapCause", "GAP 주원인", "kotr:TransitAccessAssessment", "schema:DefinedTerm", "대기 · 탑승(우회·느린 노선) · 도보 중 같은 자동차 시간 구간보다 가장 많이 늘어난 항목을 가리킵니다.", "main_cause", 0],
+["matchedStop", "같은 정류장 대응", "gtfs:Stop", "schema:Place", "KTDB 시간표의 정류장과 DS03 버스정류장(DS03에 없으면 TAGO 정류장, 철도역은 열차역)이 같은 정류장으로 확정된 경우에만 잇습니다. 길 건너편의 같은 이름 정류장은 잇지 않습니다(규칙 D7). owl:sameAs는 두 노드를 합쳐 버려 matchedTourContent와 같은 이유로 정의했습니다.", "정류장 대응표 B (확정 15,059곳)", 0],
+["servesStop", "노선이 서는 정류장", "gtfs:Route", "gtfs:Stop", "노선에서 그 노선 버스가 서는 정류장으로 잇습니다. GTFS 어휘에는 정차 기록(StopTime)을 거쳐야만 노선과 정류장이 이어져서, 탐색용 지름길로 정의했습니다. 노선-정류장 쌍이 156,064개라 관광지 근처 정류장만 쓸 때 사용합니다.", "KTDB stop_times 파생", 1]];
 const DT=[
-["distanceMeters","정류장까지 거리","kotr:NearbyStopLink","xsd:decimal","관광 콘텐츠와 버스정류장 사이의 직선거리(미터)입니다.","DS02 ↔ DS03 계산값",1]];
+["distanceMeters","정류장까지 거리","kotr:NearbyStopLink","xsd:decimal","관광 콘텐츠와 버스정류장 사이의 직선거리(미터)입니다.","DS02 ↔ DS03 계산값",1],
+["carTravelMinutes", "자동차 시간(분)", "kotr:TransitAccessAssessment", "xsd:decimal", "OpenStreetMap 자동차 도로망에서 도로별 제한속도로 계산한 이동 시간입니다. 막힘은 반영하지 않습니다.", "car_min", 0],
+["transitTravelMinutes", "대중교통 시간(분)", "kotr:TransitAccessAssessment", "xsd:decimal", "KTDB 2025년 3월 평일 시간표로 09~17시 매시 출발(9회) 중 5시간 안에 도착한 출발의 평균 시간입니다. 대기 + 탑승 + 도보입니다.", "pt_total_avg", 0],
+["waitMinutes", "대기 시간(분)", "kotr:TransitAccessAssessment", "xsd:decimal", "출발 시각부터 첫 탑승까지, 환승 때 기다린 시간의 합입니다.", "pt_wait_avg", 0],
+["rideMinutes", "탑승 시간(분)", "kotr:TransitAccessAssessment", "xsd:decimal", "버스·열차에 타고 있던 시간의 합입니다.", "pt_ride_avg", 0],
+["walkMinutes", "도보 시간(분)", "kotr:TransitAccessAssessment", "xsd:decimal", "관광지↔정류장, 환승 정류장 사이를 걸은 시간의 합입니다 (OSM 보행 도로망, 시속 4.5km).", "pt_walk_avg", 0],
+["transitCarRatio", "대중교통÷자동차 배수", "kotr:TransitAccessAssessment", "xsd:decimal", "대중교통 시간을 자동차 시간으로 나눈 값입니다. 631쌍 중앙값은 4.67입니다.", "pt_car_ratio", 0],
+["gapIndex", "GAP 지수", "kotr:TransitAccessAssessment", "xsd:decimal", "배수를 같은 자동차 시간 구간(30분 이하·30~45·45~60·60~90·90분 초과)의 중앙값 배수로 나눈 값입니다. 1.5 이상이면 GAP으로 분류합니다.", "gap_index", 0],
+["reachableDepartures", "도착 가능 출발 횟수", "kotr:TransitAccessAssessment", "xsd:integer", "09~17시 매시 출발 9회 중 5시간 안에 도착한 횟수입니다. 3회 이하면 운행 희박입니다.", "reachable_departures", 0],
+["detourRatio", "전체 우회율", "kotr:TransitAccessAssessment", "xsd:decimal", "실제로 탄 거리를 두 관광지 직선거리로 나눈 값입니다. GAP 관계는 중앙값 5.5, 일반 관계는 1.8로, 바로 가는 노선이 없어 거점 도시를 거친다는 원인의 근거입니다.", "detour_by_pair.csv od_detour_ratio", 0],
+["transferCount", "환승 횟수", "kotr:TransitAccessAssessment", "xsd:decimal", "도착한 출발의 평균 환승 횟수입니다.", "transfers_avg", 1],
+["longLastMile", "마지막 구간 2km 초과", "kotr:TransitAccessAssessment", "xsd:boolean", "출발지나 도착지에서 가장 가까운 정류장까지 2km 넘게 걸어야 하는지입니다.", "long_last_mile", 1],
+["mainTransitModes", "주로 탄 교통수단", "kotr:TransitAccessAssessment", "xsd:string", "출발 9회 중 가장 많이 나온 교통수단 조합입니다 (예: 시내·농어촌버스+시외버스, 도보만).", "main_modes", 1],
+["curvatureIndex", "노선 굴곡도", "gtfs:Route", "xsd:decimal", "국토교통부가 제공하는 버스 노선 굴곡도입니다. KTDB 노선과 번호 체계가 달라 관광지 쌍 41개만 연결되어 분석 근거로는 쓰지 않았습니다.", "DS08 curvature_index", 1],
+["routeLengthMeters", "노선 거리(m)", "gtfs:Route", "xsd:decimal", "노선 전체 거리(미터)입니다. schema:distance는 정의역이 행동(TravelAction 등)이라 노선에 쓸 수 없어 정의했습니다.", "DS08 route_distance_m", 1],
+["isCircularRoute", "순환노선 여부", "gtfs:Route", "xsd:boolean", "기점과 종점이 같은 순환노선인지입니다. 순환노선은 굴곡도가 크게 나와 해석할 때 필요합니다.", "DS08 is_circular_route", 1]];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ref=t=>{if(!t)return'—';if(t.startsWith('kotr:'))return'<a href="#'+t.slice(5)+'"><code>'+t+'</code></a>';return LINK[t]?'<a href="'+LINK[t]+'"><code>'+t+'</code></a>':'<code>'+t+'</code>'};
 const card=(k,[n,ko,a,b,d,src,hold],sec)=>'<h3 id="'+n+'"><span class="sec">'+sec+'</span>'+(k==='c'?'클래스':'속성')+': '+n+(hold?'<span class="tag hold">보류</span>':'')+'</h3><div class="term"><table>'+
@@ -110,7 +131,7 @@ document.getElementById('obj').innerHTML=OBJ.map((t,i)=>card('o',t,'4.'+(i+1))).
 document.getElementById('dt').innerHTML=DT.map((t,i)=>card('d',t,'5.'+(i+1))).join('');
 // Turtle
 const lit=s=>'"'+s.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"@ko';
-let ttl='@prefix kotr: <https://wondongchoi.github.io/islands-kg/kotr/def/> .\n@prefix schema: <http://schema.org/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://wondongchoi.github.io/islands-kg/kotr/def/> a owl:Ontology ;\n    rdfs:label "관광·교통 연계 어휘 (kotr)"@ko ;\n    owl:versionInfo "0.2" .\n';
+let ttl='@prefix kotr: <https://wondongchoi.github.io/islands-kg/kotr/def/> .\n@prefix schema: <http://schema.org/> .\n@prefix gtfs: <http://vocab.gtfs.org/terms#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://wondongchoi.github.io/islands-kg/kotr/def/> a owl:Ontology ;\n    rdfs:label "관광·교통 연계 어휘 (kotr)"@ko ;\n    owl:versionInfo "0.3" .\n';
 CLS.forEach(([n,ko,a,,d])=>{ttl+='\nkotr:'+n+' a owl:Class ;\n    rdfs:label '+lit(ko)+' ;\n'+(a?'    rdfs:subClassOf '+a+' ;\n':'')+'    rdfs:comment '+lit(d)+' .\n'});
 OBJ.forEach(([n,ko,a,b,d])=>{ttl+='\nkotr:'+n+' a owl:ObjectProperty ;\n    rdfs:label '+lit(ko)+' ;\n    rdfs:domain '+a+' ;\n    rdfs:range '+b+' ;\n    rdfs:comment '+lit(d)+' .\n'});
 DT.forEach(([n,ko,a,b,d])=>{ttl+='\nkotr:'+n+' a owl:DatatypeProperty ;\n    rdfs:label '+lit(ko)+' ;\n    rdfs:domain '+a+' ;\n    rdfs:range '+b+' ;\n    rdfs:comment '+lit(d)+' .\n'});
@@ -119,8 +140,8 @@ document.getElementById('tcount').textContent='클래스 '+CLS.length+' · 객�
 const btn=document.getElementById('copy');btn.addEventListener('click',()=>{navigator.clipboard.writeText(ttl).then(()=>{btn.textContent='복사했습니다'},()=>{btn.textContent='아래 상자를 직접 선택해 복사하세요'});setTimeout(()=>{btn.textContent='Turtle 복사'},2500)});
 // 관계도
 const svg=document.getElementById('figsvg'),box=document.getElementById('fig');
-const N=[["기준 관광지","schema:TouristAttraction",.17,.18],["연관 관광지","schema:Place",.17,.84],["관계 노드","schema:ListItem",.47,.51],["DS02 콘텐츠","schema:TouristAttraction 등",.80,.18],["정류장","schema:BusStop",.80,.84]];
-const E=[["기준 관광지","연관 관광지","relatedSpot",0],["관계 노드","기준 관광지","sourceSpot",0],["관계 노드","연관 관광지","schema:item",1],["기준 관광지","DS02 콘텐츠","matchedTourContent",0],["DS02 콘텐츠","정류장","nearbyBusStop",0]];
+const N=[["기준 관광지","schema:TouristAttraction",.17,.18],["연관 관광지","schema:Place",.17,.84],["관계 노드","schema:ListItem",.47,.51],["DS02 콘텐츠","schema:TouristAttraction 등",.80,.18],["정류장","schema:BusStop",.80,.84],["접근성 평가","TransitAccessAssessment",.50,.84]];
+const E=[["기준 관광지","연관 관광지","relatedSpot",0],["관계 노드","기준 관광지","sourceSpot",0],["관계 노드","연관 관광지","schema:item",1],["기준 관광지","DS02 콘텐츠","matchedTourContent",0],["DS02 콘텐츠","정류장","nearbyBusStop",0],["접근성 평가","관계 노드","assessedRelation",0]];
 const draw=()=>{const W=box.clientWidth,H=box.clientHeight,sm=W<520;svg.setAttribute('viewBox','0 0 '+W+' '+H);const P={};N.forEach(([n,,x,y])=>P[n]=[x*W,y*H]);
  const cs=getComputedStyle(document.documentElement),ink=getComputedStyle(document.body).color,blue=cs.getPropertyValue('--blue'),sub=cs.getPropertyValue('--sub'),card=cs.getPropertyValue('--card'),bg=cs.getPropertyValue('--code');
  const bw=sm?118:184,bh=sm?44:50;
